@@ -1841,15 +1841,39 @@
         }
 
         processFile(file) {
-          const reader = new FileReader();
-          reader.onload = (event) => {
-            try {
+          if (file.name.endsWith(".csv")) {
+            // CSV：先用 UTF-8 尝试，若检测到乱码则回退到 GBK
+            const readerUtf8 = new FileReader();
+            readerUtf8.onload = (event) => {
               const content = event.target.result;
-              if (file.name.endsWith(".csv")) {
-                this.parseCsv(content);
+              // \uFFFD 是 UTF-8 解码遇到非法字节时产生的替换字符，说明文件是 GBK 编码
+              if (content.includes("\uFFFD")) {
+                const readerGbk = new FileReader();
+                readerGbk.onload = (evt) => {
+                  try {
+                    this.parseCsv(evt.target.result);
+                  } catch (error) {
+                    alert("导入失败：文件格式错误");
+                    console.error("导入议程失败:", error);
+                  }
+                };
+                readerGbk.readAsText(file, "GBK");
               } else {
-                // Default to JSON
-                const data = JSON.parse(content);
+                try {
+                  this.parseCsv(content);
+                } catch (error) {
+                  alert("导入失败：文件格式错误");
+                  console.error("导入议程失败:", error);
+                }
+              }
+            };
+            readerUtf8.readAsText(file, "UTF-8");
+          } else {
+            // JSON 文件
+            const reader = new FileReader();
+            reader.onload = (event) => {
+              try {
+                const data = JSON.parse(event.target.result);
                 if (data.speakers && Array.isArray(data.speakers)) {
                   this.speakers = data.speakers;
                   this.renderSpeakerList();
@@ -1857,14 +1881,13 @@
                 } else {
                   alert("无效的 JSON 议程文件");
                 }
+              } catch (error) {
+                alert("导入失败：文件格式错误");
+                console.error("导入议程失败:", error);
               }
-            } catch (error) {
-              alert("导入失败：文件格式错误");
-              console.error("导入议程失败:", error);
-            }
-          };
-          reader.readAsText(file);
-          e.target.value = ""; // 重置以允许重复导入同一文件
+            };
+            reader.readAsText(file);
+          }
         }
 
         parseCsv(content) {
