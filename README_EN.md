@@ -27,7 +27,7 @@ Settings include short (30s/10s), standard (2m/30s), long (5m/1m) and custom ale
 
 ## Motion and gestures
 
-In **Settings → Visual effects**, choose Subtle (default), Full or Off. Reduced motion overrides decorative animations. Orbit uses a slim progress bar and reverses its digit rolls in overtime. Anime features a mint progress bar and playful digits. Classic retains direct digit updates and separate alert settings.
+In **Settings → Visual effects**, choose Full (default), Subtle or Off. Reduced motion overrides decorative animations. Orbit uses a slim progress bar and reverses its digit rolls in overtime. Anime features a mint progress bar and playful digits. Classic retains direct digit updates and separate alert settings.
 
 Before starting a quick timer, drag or scroll on minutes or seconds. A tap still opens precise entry. Hold either minute button, then slide and release or tap to select 10s, 30s, 1m, 2m, 5m or 10m. Press R during a talk for a brief time reminder. The timing menu offers two additional cues for summarizing and wrapping up.
 

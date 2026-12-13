@@ -47,6 +47,13 @@ async function run() {
     };
     await page.goto(url);
     await checkSkin("orbit", "dark");
+    assert.equal(await page.getAttribute("body", "data-effects"), "full");
+    await click("#settings");
+    await selected("effects", "full");
+    await choose("effects", "soft");
+    await apply();
+    await page.reload();
+    assert.equal(await page.getAttribute("body", "data-effects"), "soft");
     await click("#themeToggle");
     await checkSkin("orbit", "light");
     await page.reload();

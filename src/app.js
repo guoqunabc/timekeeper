@@ -11,7 +11,7 @@
     theme: "dark",
     skin: "orbit",
     motion: "soft",
-    effects: "soft",
+    effects: "full",
     preset: "standard",
     warn: 120,
     urgent: 30,
