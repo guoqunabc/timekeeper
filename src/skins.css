@@ -1,0 +1,483 @@
+/* Each preview is live HTML, independent of the active skin. */
+.skins {
+  border: 0;
+  padding: 0;
+  margin: 0 0 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.skins legend {
+  font-size: 14px;
+  color: var(--dim);
+  margin-bottom: 10px;
+}
+.skins label {
+  margin: 0;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.skins label:has(:checked) {
+  border-color: var(--accent);
+  color: var(--fg);
+  background: var(--soft);
+}
+.skins label:hover {
+  background: var(--hover);
+}
+.skins span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  font-size: 14px;
+}
+.skins input {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.sample {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.85;
+  position: relative;
+  font:
+    clamp(22px, 6vw, 36px) / 1 DIN,
+    monospace;
+  overflow: hidden;
+  color: #fff;
+}
+.sample.classic {
+  background: black;
+  font-weight: bold;
+}
+.sample.orbit {
+  background: radial-gradient(ellipse at bottom, #0e4b8b, #020815 65%);
+}
+.sample.orbit:after {
+  content: "";
+  position: absolute;
+  top: 84%;
+  width: 150%;
+  height: 65%;
+  border-radius: 50%;
+  border-top: 1px solid #7feaff;
+  box-shadow: 0 -4px 10px #068eff77;
+  background: #030b17;
+}
+.sample.anime {
+  background: linear-gradient(125deg, #c8fff0, #fff8ee, #ffd9ef);
+  color: #51417c;
+  font-weight: bold;
+  text-shadow: 2px 2px #ffb1d3;
+}
+.sample.anime:after {
+  content: "✦";
+  position: absolute;
+  right: 7%;
+  top: 8%;
+  color: #f68bb7;
+  font-size: 14px;
+  text-shadow: none;
+}
+#skinHint {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 420px) {
+  .skins {
+    gap: 6px;
+  }
+  .skins span {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+/* Anime: flat candy-colored controls on a clear pastel gradient. */
+body[data-skin="anime"] {
+  --bg: #29284e;
+  --fg: #fff9f5;
+  --accent: #93f2df;
+  --dim: #e4defe;
+  --surface: #302c53;
+  --ink: #211e43;
+  --pink: #ff9cc9;
+  --lemon: #ffdf82;
+  --card: #494573;
+  --edge: #1d193b;
+  --shadow: #181634;
+  --danger: #ffadbf;
+  background: linear-gradient(125deg, #1e4056 0%, #29284e 47%, #4b305b 100%);
+}
+body[data-skin="anime"].light {
+  --bg: #fff9ed;
+  --fg: #453b68;
+  --accent: #126e70;
+  --dim: #655a83;
+  --surface: #fffaff;
+  --ink: #403661;
+  --pink: #ff91bc;
+  --lemon: #ffdf82;
+  --card: #fffefa;
+  --edge: #493f70;
+  --shadow: #483969;
+  --danger: #ba2959;
+  background: linear-gradient(
+    120deg,
+    #c8fff1,
+    #fcfaf2 46%,
+    #ffe0ee 87%,
+    #fce0ff
+  );
+}
+body[data-skin="anime"][data-level="normal"] {
+  --tone: var(--accent);
+  --number: var(--fg);
+}
+body[data-skin="anime"] .sky {
+  display: none;
+}
+body[data-skin="anime"] .brand svg {
+  color: var(--pink);
+  transform: rotate(-13deg);
+}
+body[data-skin="anime"] .brand {
+  font-weight: 800;
+}
+body[data-skin="anime"] .meta {
+  gap: 0.6em;
+}
+body[data-skin="anime"] #status {
+  background: var(--tone);
+  color: var(--ink);
+  font-size: 0.92em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.22em 0.88em;
+  border-radius: 2em;
+  border: 2px solid var(--edge);
+  box-shadow: 0 3px var(--shadow);
+  transform: rotate(-3deg);
+}
+body[data-skin="anime"].light #status {
+  background: #fffefa;
+  color: var(--tone);
+}
+body[data-skin="anime"] #status:before {
+  content: "✦";
+  width: auto;
+  height: auto;
+  vertical-align: 0;
+  box-shadow: none;
+  background: none;
+  margin-right: 0.45em;
+}
+body[data-skin="anime"] h1 {
+  font-weight: 800;
+}
+body[data-skin="anime"] #timer {
+  font-weight: 700;
+  letter-spacing: 0;
+  text-shadow:
+    0 0.019em var(--ink),
+    0 0.032em var(--pink);
+  -webkit-text-stroke: 0.009em var(--ink);
+  paint-order: stroke fill;
+}
+body[data-skin="anime"].light #timer {
+  text-shadow:
+    0 0.016em #fff,
+    0 0.033em #ffafd0;
+  -webkit-text-stroke: 0.009em #fff;
+}
+body[data-skin="anime"] #timer b {
+  font-weight: 700;
+  padding: 0;
+}
+body[data-skin="anime"] #timer i:before,
+body[data-skin="anime"] #timer i:after {
+  background: var(--pink);
+  box-shadow: 0 0.012em var(--ink);
+  border-radius: 32%;
+  transform: rotate(13deg);
+}
+body[data-skin="anime"] #timer i:after {
+  transform: rotate(-13deg);
+  background: var(--lemon);
+}
+body[data-skin="anime"] .rail {
+  height: clamp(9px, 1.4vh, 16px);
+  border: 2px solid var(--edge);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 2px var(--shadow);
+}
+body[data-skin="anime"] .ticks {
+  display: none;
+}
+body[data-skin="anime"] #progress {
+  background: var(--tone);
+  box-shadow: none;
+  border-radius: 20px;
+}
+body[data-skin="anime"][data-level="normal"] #progress {
+  background: #6de5cb;
+}
+body[data-skin="anime"] #progress:after {
+  content: "★";
+  display: grid;
+  place-content: center;
+  color: var(--lemon);
+  font-size: clamp(22px, 3.7vh, 46px);
+  -webkit-text-stroke: 3px var(--edge);
+  paint-order: stroke fill;
+  right: 0;
+  top: 50%;
+  width: 0;
+  height: 0;
+  box-shadow: none;
+  transform: rotate(13deg);
+}
+body[data-skin="anime"] .dock button,
+body[data-skin="anime"] #start {
+  background: var(--card);
+  border: 2px solid var(--edge);
+  box-shadow: 0 4px var(--shadow);
+  font-weight: 700;
+}
+body[data-skin="anime"] #start {
+  color: var(--ink);
+  background: var(--lemon);
+}
+body[data-skin="anime"] #finish {
+  color: var(--ink);
+  background: var(--pink);
+}
+body[data-skin="anime"] .dock button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+body[data-skin="anime"] .dock button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px var(--shadow);
+}
+body[data-skin="anime"] nav button:hover {
+  border-radius: 22px;
+}
+@media (max-height: 500px) {
+  body[data-skin="anime"] #status {
+    padding: 0 0.55em;
+  }
+  body[data-skin="anime"] .rail {
+    height: 7px;
+  }
+}
+/* Radio inputs cover the whole tile, including the label and timing detail. */
+.choices {
+  border: 0;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.choices legend {
+  font-size: 14px;
+  color: var(--dim);
+  margin: 0 0 7px;
+  padding: 0;
+}
+.choices > div,
+.switches {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.choices label,
+.switchBlock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  cursor: pointer;
+  min-height: 43px;
+  padding: 7px 4px;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--soft);
+  font-size: 14px;
+  line-height: 1.3;
+}
+.choices label {
+  flex-direction: column;
+  gap: 3px;
+}
+.choices label:hover,
+.switchBlock:hover {
+  background: var(--hover);
+}
+.choices label:has(:checked) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-weight: 600;
+}
+.choices label:has(:focus-visible),
+.skins label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+.choices small {
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.switches {
+  margin-top: 16px;
+}
+.switchBlock {
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px 12px;
+}
+.switchBlock input[type="checkbox"] {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  min-height: 20px;
+  padding: 2px;
+  cursor: pointer;
+  margin: 0;
+  border: none;
+  background: color-mix(in srgb, var(--dim) 50%, transparent);
+  border-radius: 14px;
+}
+.switchBlock input:before {
+  content: "";
+  display: block;
+  background: var(--surface);
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+}
+.switchBlock input:checked {
+  background: var(--accent);
+}
+.switchBlock input:checked:before {
+  transform: translateX(14px);
+}
+#panel:has(.choices) {
+  width: min(556px, 95vw);
+  padding: 18px 22px;
+}
+#panel:has(.choices) .panelhead {
+  margin-bottom: 8px;
+}
+#panel:has(.choices) #actions {
+  margin-top: 14px;
+}
+#panel:has(.choices) .sample {
+  aspect-ratio: 2.6;
+}
+#panel:has(.choices) #actions button {
+  min-width: 120px;
+}
+@media (max-width: 480px) {
+  #panel:has(.choices) {
+    padding: 12px 15px;
+  }
+  #preset > div {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .choices > div,
+  .switches {
+    gap: 6px;
+  }
+  .choices label,
+  .switchBlock {
+    font-size: 13px;
+  }
+  .switchBlock {
+    padding: 7px 8px;
+  }
+  #panel:has(.choices) .sample {
+    aspect-ratio: 2;
+  }
+}
+@media (max-width: 390px) {
+  header .brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+  header nav button,
+  header nav .icon {
+    width: 36px;
+  }
+  header {
+    gap: 4px;
+  }
+}
+@media (max-width: 340px) {
+  header .brand {
+    font-size: 0;
+  }
+  header .brand svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+/* Preview the selected appearance without changing the live clock until Save. */
+#content:has(#theme input[value="light"]:checked) .sample.classic {
+  background: #fff;
+  color: #000;
+}
+#content:has(#theme input[value="light"]:checked) .sample.orbit {
+  background: linear-gradient(#e2eaf0, #bed6e7);
+  color: #132841;
+}
+#content:has(#theme input[value="light"]:checked) .sample.orbit:after {
+  background: #dbe6ef;
+  border-color: white;
+  box-shadow: 0 -3px 9px #30749d38;
+}
+#content:has(#theme input[value="dark"]:checked) .sample.anime {
+  background: linear-gradient(120deg, #1e4056, #4b305b);
+  color: #fff9f5;
+  text-shadow: 1px 2px #ff91bc;
+}
+@media (max-width: 480px) {
+  .choices,
+  .switches {
+    margin-top: 12px;
+  }
+  .choices legend {
+    margin-bottom: 5px;
+  }
+}

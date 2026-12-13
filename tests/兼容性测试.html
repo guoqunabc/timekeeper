@@ -63,8 +63,8 @@
                     name: 'localStorage 支持',
                     test: () => {
                         try {
-                            localStorage.setItem('test', 'value');
-                            localStorage.removeItem('test');
+                            localStorage.setItem('timekeeper.compat.test', 'value');
+                            localStorage.removeItem('timekeeper.compat.test');
                             return true;
                         } catch (e) {
                             return false;
@@ -203,7 +203,7 @@
                 <button onclick="location.reload()" style="padding: 10px 20px; background: #ffcc00; color: black; border: none; border-radius: 5px; cursor: pointer;">
                     🔄 重新测试
                 </button>
-                <button onclick="window.open('index.html')" style="padding: 10px 20px; background: #007acc; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">
+                <button onclick="window.open('../index.html')" style="padding: 10px 20px; background: #007acc; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">
                     🚀 打开 TimeKeeper
                 </button>
             </div>

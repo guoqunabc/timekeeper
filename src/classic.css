@@ -1,0 +1,249 @@
+body:not([data-skin="classic"]) :is(#classicInputs, #classicHistory) {
+  display: none;
+}
+
+body[data-skin="classic"] {
+  --bg: #000;
+  --fg: #fff;
+  --dim: #aaa;
+  --control: #333;
+  --edge: #555;
+  --size: clamp(42px, 6.5vh, 58px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right))
+    env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left));
+  font-family: Arial, sans-serif;
+}
+body[data-skin="classic"].light {
+  --bg: #fff;
+  --fg: #000;
+  --dim: #555;
+  --control: #eee;
+  --edge: #bbb;
+}
+body[data-skin="classic"][data-level="normal"],
+body[data-skin="classic"]:not([data-level]) {
+  --number: var(--fg);
+}
+body[data-skin="classic"]
+  :is(.sky, .brand, .heading, .rail, #next, #less, #more),
+body[data-skin="classic"] :is(#start, #finish) svg,
+body[data-skin="classic"].locked :is(.chrome, #classicHistory) {
+  display: none;
+}
+body[data-skin="classic"] :is(header, footer, .dock) {
+  position: static;
+  flex: none;
+  transform: none;
+  display: flex;
+}
+body[data-skin="classic"] header {
+  order: -2;
+  justify-content: flex-end;
+  padding: clamp(0px, 2vh, 24px) 1vw;
+}
+body[data-skin="classic"] footer {
+  padding: 0 2vw;
+}
+body[data-skin="classic"] #summary {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-skin="classic"] .dock {
+  order: -1;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(18px, 2.2vw, 32px);
+}
+body[data-skin="classic"] #classicInputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-weight: bold;
+}
+body[data-skin="classic"] #classicInputs input,
+body[data-skin="classic"] .dock button {
+  height: var(--size);
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--control);
+  font-size: inherit;
+}
+body[data-skin="classic"] #classicInputs input {
+  width: 2.5em;
+  text-align: center;
+  padding: 0 3px;
+  font-weight: normal;
+  appearance: textfield;
+}
+body[data-skin="classic"] #classicInputs input::-webkit-inner-spin-button {
+  appearance: none;
+}
+body[data-skin="classic"] #classicInputs #classicName {
+  width: clamp(120px, 15vw, 180px);
+  margin-right: 0.4em;
+  font-size: clamp(16px, 1.6vw, 22px);
+}
+body[data-skin="classic"] .dock button {
+  padding: 0 0.65em;
+  font-weight: bold;
+}
+body[data-skin="classic"] #start {
+  color: var(--fg);
+  background: var(--control);
+  min-width: 0;
+  box-shadow: none;
+}
+body[data-skin="classic"] #finish {
+  display: inline-flex !important;
+  width: auto;
+  border: none;
+}
+body[data-skin="classic"] #finish span {
+  display: inline;
+}
+body[data-skin="classic"] #extra {
+  width: var(--size);
+  padding: 0;
+  font-size: 18px;
+}
+body[data-skin="classic"] :is(#finish, #classicClear) {
+  background: #c00;
+  color: white;
+}
+body[data-skin="classic"] #classicExport {
+  background: #2458df;
+  color: white;
+}
+body[data-skin="classic"]
+  :is(.dock, .classicHeading)
+  button:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+/* Keep the absolute timer centered in its own space, including during pulse. */
+body[data-skin="classic"] main {
+  position: relative;
+  container-type: size;
+  flex: 1 0 48px;
+}
+body[data-skin="classic"] #timer {
+  top: 50%;
+  gap: 0;
+  font-size: min(30vw, 46vh);
+  font-size: min(30cqw, 98cqh);
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+}
+body[data-skin="classic"] #timer b {
+  width: 0.55em;
+  padding: 0;
+  font-weight: bold;
+}
+body[data-skin="classic"] #timer i {
+  width: 0.12em;
+  height: 0.47em;
+  margin: 0 0.14em;
+  top: 0.035em;
+}
+body[data-skin="classic"] #timer i::before,
+body[data-skin="classic"] #timer i::after {
+  border-radius: 0;
+  aspect-ratio: 1 / 1.1;
+}
+body[data-skin="classic"].locked main {
+  margin-block: 52px;
+}
+body[data-skin="classic"] #unlock {
+  bottom: max(4px, env(safe-area-inset-bottom));
+}
+
+body[data-skin="classic"] #classicHistory {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 max(84px, calc(25% - 44px));
+  overflow-y: auto;
+  min-height: 0;
+  color: var(--dim);
+}
+body[data-skin="classic"] .classicHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: min(1vh, 12px);
+  border-bottom: 1px solid var(--edge);
+}
+body[data-skin="classic"] .classicHeading h2 {
+  font-size: clamp(14px, 1.6vw, 21px);
+  margin: 0 0.5em 0 0;
+  font-weight: normal;
+}
+body[data-skin="classic"] #classicHistory button {
+  min-height: 32px;
+  border-radius: 5px;
+  padding: 0 9px;
+  font-size: 14px;
+}
+body[data-skin="classic"] #classicRows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  min-height: 40px;
+  align-content: start;
+  overflow-y: auto;
+  padding: 4px 3vw;
+  gap: 4px 20px;
+}
+body[data-skin="classic"] .classicRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+body[data-skin="classic"] .classicRow button {
+  flex: none;
+  background: none;
+  color: var(--danger);
+}
+@media (max-width: 760px), (max-height: 500px) {
+  body[data-skin="classic"] header {
+    padding: 0;
+  }
+  body[data-skin="classic"] .dock {
+    gap: 5px;
+    font-size: 17px;
+  }
+  body[data-skin="classic"] #classicInputs {
+    gap: 4px;
+  }
+  body[data-skin="classic"] #classicInputs #classicName {
+    width: 110px;
+    margin: 0;
+  }
+  body[data-skin="classic"] .dock button {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 510px) {
+  body[data-skin="classic"] #classicInputs {
+    width: 100%;
+    justify-content: center;
+  }
+  body[data-skin="classic"] #classicInputs input {
+    font-size: 21px;
+  }
+  body[data-skin="classic"] #classicHistory .classicHeading button {
+    padding: 0 5px;
+  }
+}

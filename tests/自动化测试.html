@@ -113,7 +113,7 @@
             container.insertAdjacentHTML('beforeend', resultHtml);
         }
 
-        function runLocalTests() {
+        async function runLocalTests() {
             addTestResult('本地测试', '开始运行可在当前页面验证的功能', 'info');
             
             // 测试localStorage支持
@@ -133,7 +133,8 @@
             
             // 测试Date.now()精度
             const start = Date.now();
-            setTimeout(() => {
+            await new Promise(resolve => setTimeout(resolve, 100));
+            {
                 const end = Date.now();
                 const diff = end - start;
                 if (diff >= 100 && diff <= 150) {
@@ -141,7 +142,7 @@
                 } else {
                     addTestResult('定时器精度', `⚠️ 定时器精度异常 (${diff}ms)`, 'fail');
                 }
-            }, 100);
+            }
             
             // 测试JSON功能
             try {
@@ -173,23 +174,24 @@
                 addTestResult('文件导出支持', '❌ Blob API不支持，CSV导出可能失败', 'fail');
             }
             
-            addTestResult('API测试完成', '✅ 所有基础API测试完成', 'pass');
+            addTestResult('API测试完成', '基础 API 检查已结束，请查看各项结果。', 'info');
         }
         
         // 运行所有自动化测试
-        function runAllTests() {
+        async function runAllTests() {
             addTestResult('完整测试开始', '开始运行所有自动化测试', 'info');
-            runLocalTests();
-            
+            await runLocalTests();
+
             // 页面加载性能测试
-            setTimeout(() => {
+            await new Promise(resolve => setTimeout(resolve, 100));
+            {
                 const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
                 if (loadTime < 3000) {
                     addTestResult('页面加载性能', `✅ 页面加载时间: ${loadTime}ms (良好)`, 'pass');
                 } else {
                     addTestResult('页面加载性能', `⚠️ 页面加载时间: ${loadTime}ms (较慢)`, 'fail');
                 }
-            }, 100);
+            }
             
             // 内存使用检测
             if (performance.memory) {
@@ -205,7 +207,8 @@
                 addTestResult('网络状态', '⚠️ 网络离线状态', 'info');
             }
             
-            addTestResult('自动化测试完成', '✅ 所有自动化测试完成', 'pass');
+            const failures = document.querySelectorAll('.test-item.fail').length;
+            addTestResult('环境检测结束', `本页累计失败项：${failures}`, failures ? 'fail' : 'pass');
         }
 
         // 页面加载时的初始化
