@@ -279,6 +279,18 @@ nav button {
   color: var(--fg);
   padding: 0 14px;
 }
+#github {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  color: var(--fg);
+  border-radius: 12px;
+}
+#github:hover,
+#github:focus-visible {
+  background: var(--hover);
+  color: var(--accent);
+}
 nav .icon {
   margin-left: 8px;
   font-size: 18px;

@@ -1,4 +1,4 @@
-body[data-skin="orbit"] :is(#min, #sec) {
+body:is([data-skin="orbit"], [data-skin="winter"]) :is(#min, #sec) {
   overflow: clip;
   overflow-clip-margin: 0.018em;
 }

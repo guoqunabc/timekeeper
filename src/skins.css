@@ -4,7 +4,7 @@
   padding: 0;
   margin: 0 0 8px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 .skins legend {
@@ -93,8 +93,9 @@
   font-size: 13px;
   line-height: 1.5;
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .skins {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
   .skins span {
@@ -419,7 +420,7 @@ body[data-skin="anime"] nav button:hover {
     aspect-ratio: 2;
   }
 }
-@media (max-width: 390px) {
+@media (max-width: 420px) {
   header .brand {
     font-size: 16px;
     gap: 4px;
@@ -432,7 +433,7 @@ body[data-skin="anime"] nav button:hover {
     gap: 4px;
   }
 }
-@media (max-width: 340px) {
+@media (max-width: 380px) {
   header .brand {
     font-size: 0;
   }
@@ -468,4 +469,91 @@ body[data-skin="anime"] nav button:hover {
   .choices legend {
     margin-bottom: 5px;
   }
+}
+
+/* Winter: keep the landscape below the clock and the progress rail. */
+.sample.winter,
+body[data-skin="winter"] {
+  --bg: #10243b;
+  --fg: #effaff;
+  --accent: #9be9e4;
+  --dim: #c1d6e6;
+  --surface: #142e44;
+  --ridge: #466783;
+  --snow: #97bbcf;
+  --foothill: #23405b;
+  --winter-sky:
+    radial-gradient(ellipse 52% 43% at 14% -9%, #54dbc470, transparent 98%),
+    radial-gradient(ellipse 46% 62% at 97% 3%, #9487ed50, transparent 94%),
+    linear-gradient(#0c233c, #112c46 53%, #34657a 83%, var(--bg));
+}
+#content:has(#theme input[value="light"]:checked) .sample.winter,
+body.light[data-skin="winter"] {
+  --bg: #cadfeb;
+  --fg: #14324b;
+  --accent: #075e70;
+  --dim: #354f65;
+  --surface: #f1f8fb;
+  --ridge: #a8c6db;
+  --snow: #f3faff;
+  --foothill: #e3eff6;
+  --winter-sky:
+    radial-gradient(ellipse 62% 58% at 93% 32%, #ffe5d4ad, transparent),
+    linear-gradient(#bad7e9, #dceaf2 54%, #f4e9e3 82%, var(--bg));
+}
+.sample.winter,
+body[data-skin="winter"] .sky {
+  background: var(--winter-sky);
+  color: var(--fg);
+}
+.sample.winter::after {
+  content: "";
+  position: absolute;
+  inset: 69% 0 0;
+  background: var(--snow);
+  clip-path: polygon(0 25%, 14% 54%, 23% 32%, 50% 85%, 77% 49%, 88% 8%, 100% 44%, 100% 100%, 0 100%);
+}
+.peaks,
+body[data-skin="winter"] :is(#sky, .horizon),
+body[data-skin="winter"] #progress::after {
+  display: none;
+}
+body[data-skin="winter"] .peaks {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: min(30%, 34vw);
+}
+#snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse, transparent 35%, black 85%);
+}
+#snow > div {
+  position: absolute;
+  inset: -360px -24px 0;
+  background-size: 360px 360px;
+  transition: opacity 1.2s;
+}
+body[data-skin="winter"] #status::before {
+  content: "❄︎";
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  vertical-align: baseline;
+}
+body[data-skin="winter"] #progress {
+  background: var(--tone);
+  box-shadow: none;
+}
+body[data-skin="winter"] .dock button {
+  border-radius: 2em;
+}
+body[data-skin="winter"] .dock button:not(#start):not(:hover) {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-color: var(--line);
 }

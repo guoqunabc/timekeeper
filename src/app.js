@@ -166,6 +166,9 @@
         el.setAttribute("aria-label", name);
       }
     }
+    const github = $("github");
+    github.title = t("在新标签页打开 GitHub 项目|Open GitHub repository in a new tab");
+    github.setAttribute("aria-label", github.title);
     fullLabel();
   }
   function fullLabel() {
@@ -1053,6 +1056,7 @@
         ["classic", "经典|Classic"],
         ["orbit", "星穹|Orbit"],
         ["anime", "二次元|Anime"],
+        ["winter", "冬季|Winter"],
       ]
         .map(
           ([id, name]) =>
@@ -1205,6 +1209,7 @@
       }
       return;
     }
+    if (e.key === "Enter" && e.target.closest("a[href]")) return;
     if (e.repeat) {
       if ([" ", "Enter"].includes(e.key)) e.preventDefault();
       return;

@@ -103,6 +103,39 @@ async function run() {
     await click("[name=effects][value=full]");
     await apply();
     assert.equal(await page.getAttribute("body", "data-effects"), "off");
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem("timekeeper.v2"));
+      data.options.skin = "winter";
+      data.state.startedAt = Date.now() - 540000; // 11:23 minus 9:00
+      localStorage.setItem("timekeeper.v2", JSON.stringify(data));
+    });
+    await page.reload();
+    assert.equal(await page.locator("#snow > div").count(), 0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const snowRate = async (level, rate, playState = "running") => {
+      await page.waitForFunction(([level, rate, playState]) => {
+        const layers = document.querySelector("#snow").getAnimations({ subtree: true })
+          .filter((a) => a.effect.getTiming().iterations === Infinity);
+        return document.body.dataset.level === level && layers.length > 0 &&
+          layers.every((a) => a.playbackRate === rate && a.playState === playState);
+      }, [level, rate, playState]);
+    };
+    await snowRate("normal", 1);
+    await click("#less");
+    await snowRate("warn", 1.8);
+    await click("#less");
+    await snowRate("urgent", 2.8);
+    await click("#start");
+    await snowRate("pause", 1, "paused");
+    await click("#start");
+    await snowRate("urgent", 2.8);
+    await click("#more");
+    await snowRate("warn", 1.8);
+    await click("#settings");
+    await click("[name=effects][value=off]");
+    await apply();
+    assert.equal(await page.locator("#snow > div").count(), 0);
+    console.log("✓ Snow responds to alerts, pause, extra time and motion preferences");
     assert.deepEqual(errors, []);
     console.log(
       "✓ Live cue, rolling digits, zero crossing, minimal progress bars, effects off and reduced motion",

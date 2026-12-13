@@ -47,6 +47,14 @@ async function run() {
     };
     await page.goto(url);
     await checkSkin("orbit", "dark");
+    const github = page.locator("a#github");
+    assert(await github.isVisible());
+    assert.equal(
+      await github.getAttribute("href"),
+      "https://github.com/guoqunabc/timekeeper",
+    );
+    assert.equal(await github.getAttribute("target"), "_blank");
+    assert.match(await github.getAttribute("rel"), /(?:^|\s)noopener(?:\s|$)/);
     assert.equal(await page.getAttribute("body", "data-effects"), "full");
     await click("#settings");
     await selected("effects", "full");
@@ -87,6 +95,18 @@ async function run() {
     console.log(
       "✓ Radio settings, custom alerts, cancel and theme persistence",
     );
+    await switchSkin("winter", "dark");
+    for (const theme of ["light", "dark"]) {
+      await click("#themeToggle");
+      await checkSkin("winter", theme);
+      await page.reload();
+      await checkSkin("winter", theme);
+      await click("#settings");
+      await selected("skin", "winter");
+      await selected("theme", theme);
+      await press("Escape");
+    }
+    console.log("✓ Winter skin, theme switching and preference persistence");
     await switchSkin("classic", "dark");
     await click("#settings");
     await choose("theme", "light");
@@ -260,12 +280,23 @@ async function run() {
     for (const [width, height] of [
       [320, 640],
       [390, 844],
+      [393, 852],
       [844, 390],
       [768, 1024],
       [1440, 900],
       [1920, 1080],
     ]) {
       await page.setViewportSize({ width, height });
+      assert(await github.isVisible(), `${width}x${height}: GitHub hidden`);
+      const box = await github.boundingBox();
+      assert(
+        box &&
+          box.x >= 0 &&
+          box.y >= 0 &&
+          box.x + box.width <= width &&
+          box.y + box.height <= height,
+        `${width}x${height}: GitHub out of bounds ${JSON.stringify(box)}`,
+      );
       const issues = await page.evaluate(() => {
         const issues = [];
         for (const selector of [
@@ -285,7 +316,7 @@ async function run() {
             issues.push([selector, r.x, r.width, el.scrollWidth]);
         }
         for (const el of document.querySelectorAll(
-          ".dock button,header button,footer button",
+          ".dock button,header button,footer button,a#github",
         )) {
           const r = el.getBoundingClientRect();
           if (
@@ -307,7 +338,7 @@ async function run() {
       );
     }
     console.log(
-      "✓ Six screen sizes, including landscape and narrow English layout",
+      "✓ Seven screen sizes, including landscape and narrow English layout",
     );
     await page.evaluate(() => localStorage.clear());
     await page.reload();

@@ -17,6 +17,47 @@ window.ClockMotion = (() => {
     animation.onfinish = animation.oncancel = remove;
     return animation;
   }
+  // Move tiled layers by exactly one tile. Rate changes preserve their position.
+  const snow = $("snow");
+  let snowfall = [];
+  function updateSnow({ skin, effects, level, phase }) {
+    if (skin !== "winter" || effects === "off" || !snow.animate) {
+      if (snowfall.length) {
+        snowfall.forEach((flight) => flight.cancel());
+        snowfall = [];
+        snow.replaceChildren();
+      }
+      return;
+    }
+    if (!snowfall.length) {
+      snowfall = [24, 16, 10].map((seconds, depth) => {
+        const layer = document.createElement("div");
+        const size = 1 + depth * 0.65;
+        layer.style.backgroundImage = Array.from({ length: 15 - depth * 4 }, () => {
+          const point = () => `${Math.random() * 100}%`;
+          return `radial-gradient(circle at ${point()} ${point()}, white ${size - 0.6}px, transparent ${size + 0.8}px)`;
+        }).join(",");
+        snow.append(layer);
+        return layer.animate(
+          ["none", `translate(${depth === 1 ? -18 : 14}px, 180px)`, "translate(0, 360px)"].map(
+            (transform) => ({ transform }),
+          ),
+          { duration: seconds * 1000, iterations: Infinity },
+        );
+      });
+    }
+    const intensity = { warn: 1, urgent: 2, over: 2 }[level] || 0;
+    const soft = effects === "soft";
+    const rate = [1, 1.8, 2.8][intensity] * (soft ? 0.65 : 1);
+    const paused = document.hidden || phase === "paused" || phase === "finished";
+    snowfall.forEach((flight, i) => {
+      if (flight.playbackRate !== rate) flight.updatePlaybackRate(rate);
+      if (paused && flight.playState !== "paused") flight.pause();
+      if (!paused && flight.playState === "paused") flight.play();
+      const opacity = [0.58, 0.45, 0.22][i] + intensity * 0.14;
+      snow.children[i].style.opacity = opacity * (soft ? 0.55 : 1);
+    });
+  }
   function clearCue() {
     clearTimeout(noticeTimeout);
     $("cue").hidden = true;
@@ -227,6 +268,7 @@ window.ClockMotion = (() => {
       }
     }
     previous = remaining;
+    updateSnow(state);
     window.OrbitFX?.update(state);
     window.AnimeFX?.update(state);
   }

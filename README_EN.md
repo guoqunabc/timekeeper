@@ -11,13 +11,14 @@ Choose **Settings → Skin** and save. Appearance (light/dark) is independent. C
 - **Classic** keeps the original inputs and visible records. Lock hides records but is unavailable after the timer finishes. Choose another skin for private records. This is the default on first migration from legacy data.
 - **Orbit** uses a starry horizon and auto-hiding controls. New users start in dark mode with this skin.
 - **Anime** has soft gradients, candy-colored controls and a mint progress bar. Try light mode for a fresh mint and pink palette.
+- **Winter** frames the timer with snowy peaks and ice-blue controls. Switch between a northern sky at night and a soft winter dawn. Snow speeds up at each alert threshold and freezes on pause. Turn visual effects off to disable snowfall.
 
 ## Run a meeting
 
 - Click the title or digits to set a quick timer. Speaker and topic are optional. Click **Settings → Language** to change language.
 - Open **Agenda** to enter items or import [CSV](example.csv) (header required, UTF-8 or GBK) or [JSON](example.json) (UTF-8 array or object with a `speakers` array). Enter a topic or speaker and a duration from 00:01 to 999:59. Drag or use arrows to reorder, then apply. While a meeting is underway, edits affect future items only and imports append.
-- Use fullscreen for projection. In Orbit and Anime, controls fade after about three seconds of inactivity while running. Move the pointer or tap blank space to show them again. Open panels are visible on the same screen.
-- Orbit and Anime have one-minute adjustment buttons. Click the running clock or the more menu for five-minute steps, schedule estimates and navigation. At zero the timer counts up in red. Confirm **End** to save a record and load the next item. Start it manually when ready.
+- Use fullscreen for projection. In Orbit, Anime and Winter, controls fade after about three seconds of inactivity while running. Move the pointer or tap blank space to show them again. Open panels are visible on the same screen.
+- Orbit, Anime and Winter have one-minute adjustment buttons. Click the running clock or the more menu for five-minute steps, schedule estimates and navigation. At zero the timer counts up in red. Confirm **End** to save a record and load the next item. Start it manually when ready.
 - Skip does not save a record. Undo the most recent end, skip or back action from the more menu before starting again. Undoing an end removes its record and restores a paused timer.
 - Open Agenda between items to return to quick timing. Your last agenda remains available.
 
@@ -27,9 +28,9 @@ Settings include short (30s/10s), standard (2m/30s), long (5m/1m) and custom ale
 
 ## Motion and gestures
 
-In Orbit and Anime, **Settings → Visual effects** offers Full (default), Subtle or Off. Reduced motion overrides decorative animations. Orbit uses a slim progress bar and reverses its digit rolls in overtime. Anime features a mint progress bar and playful digits. Classic retains direct digit updates and separate alert settings.
+In Orbit, Anime and Winter, **Settings → Visual effects** offers Full (default), Subtle or Off. Reduced motion overrides decorative animations. Orbit uses a slim progress bar and reverses its digit rolls in overtime. Anime features a mint progress bar and playful digits. Classic retains direct digit updates and separate alert settings.
 
-In Orbit and Anime, before starting a quick timer, drag or scroll on minutes or seconds. A tap still opens precise entry. Hold either minute button, then slide and release or tap to select 10s, 30s, 1m, 2m, 5m or 10m. Press R during a talk for a brief time reminder. The timing menu offers two additional cues for summarizing and wrapping up.
+In Orbit, Anime and Winter, before starting a quick timer, drag or scroll on minutes or seconds. A tap still opens precise entry. Hold either minute button, then slide and release or tap to select 10s, 30s, 1m, 2m, 5m or 10m. Press R during a talk for a brief time reminder. The timing menu offers two additional cues for summarizing and wrapping up.
 
 ## Keyboard
 
