@@ -16,6 +16,7 @@ TimeKeeper 是单屏会议计时器。主持操作和投屏共用页面，经典
 
 ## 发布与交接
 
+- 每次发布前运行 `bash tests/运行测试.sh --release`，自动更新 JS、CSS 内容版本并执行完整测试。将 `index.html` 与资源变更一并提交。
 - 公开仓库为 `guoqunabc/timekeeper`，GitHub Pages 从 `main` 根目录部署。发布前检查 `git remote -v`，不能假定 `origin` 指向公开仓库。
 - [在线版](https://guoqunabc.github.io/timekeeper/)与[下载版](https://github.com/guoqunabc/timekeeper/releases/latest)分别由 Pages 构建和发布标签决定。核对两者的提交，不要仅凭版本名判断。
 - 经用户确认后再推送或发版。部署后核对构建提交及公网内容，用独立浏览器环境验证首次访问和偏好恢复。
