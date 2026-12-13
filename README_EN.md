@@ -10,7 +10,7 @@ Choose **Settings → Skin** and save. Appearance (light/dark) is independent. C
 
 - **Classic** keeps the original inputs and visible records. Lock to hide records before projecting. This is the default on first migration from legacy data.
 - **Orbit** uses a starry horizon and auto-hiding controls. This is the default for new users.
-- **Anime** has soft gradients, candy-colored controls and a star progress marker. Try light mode for a fresh mint and pink palette.
+- **Anime** has soft gradients, candy-colored controls and a mint progress bar. Try light mode for a fresh mint and pink palette.
 
 ## Run a meeting
 
@@ -24,6 +24,12 @@ Choose **Settings → Skin** and save. Appearance (light/dark) is independent. C
 The projected end includes the current remaining time and future items. Drift compares it with the meeting start plus planned durations. Pauses and transitions affect the meeting estimate but do not count as speaking time. Durations are shown in minutes and seconds.
 
 Settings include short (30s/10s), standard (2m/30s), long (5m/1m) and custom alerts. Yellow and orange indicate the two warnings; red with a plus sign indicates overtime. Choose gentle pulses, continuous flashing or color only. Reduced motion overrides animations. Chimes are optional and may need another interaction after a reload. Screen wake lock depends on browser and device support.
+
+## Motion and gestures
+
+In **Settings → Visual effects**, choose Subtle (default), Full or Off. Reduced motion overrides decorative animations. Orbit uses a slim progress bar and reverses its digit rolls in overtime. Anime features a mint progress bar and playful digits. Classic retains direct digit updates and separate alert settings.
+
+Before starting a quick timer, drag or scroll on minutes or seconds. A tap still opens precise entry. Hold either minute button, then slide and release or tap to select 10s, 30s, 1m, 2m, 5m or 10m. Press R during a talk for a brief time reminder. The timing menu offers two additional cues for summarizing and wrapping up.
 
 ## Keyboard
 

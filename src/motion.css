@@ -1,0 +1,144 @@
+body[data-skin="orbit"] :is(#min, #sec) {
+  overflow: clip;
+  overflow-clip-margin: 0.018em;
+}
+#timer b[data-old] {
+  position: relative;
+  will-change: transform;
+}
+#timer b[data-old]::before {
+  content: attr(data-old);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  padding-right: 0.042em;
+  transform: translateY(var(--old-y));
+  filter: blur(0.003em);
+}
+.old-heading {
+  font-weight: 550;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  pointer-events: none;
+}
+#cue {
+  position: absolute;
+  top: 21.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(21px, min(3.1vw, 5vh), 66px);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  white-space: nowrap;
+  pointer-events: none;
+}
+#cue.feedback {
+  color: var(--tone);
+  font-family: DIN, sans-serif;
+  font-size: clamp(34px, min(5vw, 8vh), 110px);
+  letter-spacing: 0.02em;
+}
+.show-cue .heading {
+  visibility: hidden;
+}
+#focusRing {
+  pointer-events: none;
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(80vw, 111vh);
+  height: min(34vw, 38vh);
+  border-radius: 50%;
+  border: 2px solid var(--tone);
+  box-shadow:
+    0 0 35px var(--tone),
+    inset 0 0 32px var(--tone);
+  opacity: 0;
+}
+body[data-skin="classic"] #cue {
+  top: 9%;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  padding: 0.3em 1em;
+  border-radius: 10px;
+  z-index: 3;
+}
+body[data-effects="off"]:not([data-skin="classic"]) *,
+body[data-effects="off"]:not([data-skin="classic"]) *::before,
+body[data-effects="off"]:not([data-skin="classic"]) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-reveal]::view-transition-group(root) {
+  animation-duration: var(--reveal-time);
+}
+html[data-reveal]::view-transition-old(root),
+html[data-reveal]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+  pointer-events: none;
+}
+html[data-reveal]::view-transition-new(root) {
+  animation: skin-in var(--reveal-time) cubic-bezier(0.32, 0.08, 0.2, 1) both;
+}
+html[data-reveal="theme"]::view-transition-new(root) {
+  animation-name: theme-in;
+}
+html[data-reveal="orbit"]::view-transition-new(root) {
+  animation-name: orbit-in;
+}
+html[data-reveal="anime"]::view-transition-new(root) {
+  animation-name: anime-in;
+}
+@keyframes theme-in {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(145vmax at var(--reveal-x) var(--reveal-y));
+  }
+}
+@keyframes skin-in {
+  from {
+    opacity: 0;
+    scale: 1.025;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes orbit-in {
+  from {
+    opacity: 0.1;
+    clip-path: ellipse(75% 0% at 50% 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: ellipse(100% 120% at 50% 100%);
+  }
+}
+@keyframes anime-in {
+  from {
+    opacity: 0.12;
+    clip-path: circle(0 at 50% 50%);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(75vmax at 50% 50%);
+  }
+}
+@media (max-width: 760px) {
+  #cue {
+    top: 26%;
+  }
+}
+@media (max-height: 620px) {
+  #cue {
+    top: 19%;
+  }
+}

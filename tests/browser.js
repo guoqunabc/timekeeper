@@ -22,6 +22,12 @@ async function run() {
     const check = async (s, v) => assert.equal(await page.textContent(s), v);
     const apply = () => click("#actions .primary");
     const checkSkin = async (skin, theme) => {
+      await page.waitForFunction(
+        ([skin, theme]) =>
+          document.body.dataset.skin === skin &&
+          document.body.classList.contains("light") === (theme === "light"),
+        [skin, theme],
+      );
       assert.equal(await page.getAttribute("body", "data-skin"), skin);
       assert.equal(await page.isVisible("body.light"), theme === "light");
     };
@@ -232,6 +238,7 @@ async function run() {
     await choose("theme", "light");
     await choose("motion", "none");
     await apply();
+    await checkSkin("orbit", "light");
     await check("#status", "Overtime");
     await page.waitForSelector("body.quiet", {
       state: "attached",

@@ -1,0 +1,107 @@
+.orbit-field {
+  display: none;
+  pointer-events: none;
+}
+body[data-skin="orbit"][data-orbit-fx] .orbit-field {
+  display: block;
+  position: absolute;
+  inset: 0;
+  color: #bbdcff;
+  background: radial-gradient(
+    ellipse 65% 24% at 50% 70%,
+    color-mix(in srgb, var(--tone) 32%, transparent),
+    transparent
+  );
+}
+.light .orbit-field {
+  color: #174976 !important;
+}
+.orbit-field canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.orbit-plane {
+  position: absolute;
+  width: 140vmax;
+  height: 140vmax;
+  left: calc(50% - 70vmax);
+  top: calc(19% - 70vmax);
+  fill: currentColor;
+  opacity: 0.8;
+}
+.orbit-plane path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.42;
+  opacity: 0.38;
+}
+.orbit-plane + .orbit-plane {
+  top: calc(19% - 59vmax);
+  opacity: 0.5;
+}
+[data-orbit-fx="full"] .orbit-field .orbit-plane {
+  animation: orbit-turn 640s linear infinite;
+}
+[data-orbit-fx="full"] .orbit-field .orbit-plane + .orbit-plane {
+  animation-duration: 340s;
+}
+@keyframes orbit-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.orbit-field > i {
+  position: absolute;
+  top: 9%;
+  left: 84%;
+  width: 13vmin;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+[data-orbit-fx="full"] .orbit-field > i {
+  animation: orbit-meteor 21s 6s linear infinite;
+}
+[data-orbit-fx="full"] .orbit-field > i + i {
+  left: 35%;
+  top: 16%;
+  animation-duration: 31s;
+  animation-delay: 17s;
+}
+[data-orbit-fx="full"][data-phase="paused"] .orbit-field > :is(i, svg) {
+  animation-play-state: paused;
+}
+@keyframes orbit-meteor {
+  0% {
+    transform: rotate(-29deg) translateX(0);
+    opacity: 0;
+  }
+  1% {
+    opacity: 0.8;
+  }
+  4%,
+  100% {
+    transform: rotate(-29deg) translateX(-34vmin);
+    opacity: 0;
+  }
+}
+[data-orbit-fx="full"] .orbit-plane {
+  translate: var(--tilt-x, 0px) var(--tilt-y, 0px);
+  transition: translate 0.85s ease-out;
+}
+[data-orbit-fx="full"] .orbit-plane + .orbit-plane {
+  translate: calc(-1.6 * var(--tilt-x, 0px)) calc(-1.6 * var(--tilt-y, 0px));
+}
+body.light[data-skin="orbit"] .orbit-field {
+  opacity: 0.45;
+}
+body[data-skin="orbit"][data-level="over"] .horizon {
+  box-shadow:
+    0 -1px 2px var(--tone),
+    0 -8px 48px #ef453655;
+}
+body[data-skin="orbit"][data-level="over"] .horizon:before {
+  background: radial-gradient(ellipse, #ffab9852, transparent 68%);
+}

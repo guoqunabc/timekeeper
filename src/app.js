@@ -11,6 +11,7 @@
     theme: "dark",
     skin: "orbit",
     motion: "soft",
+    effects: "soft",
     preset: "standard",
     warn: 120,
     urgent: 30,
@@ -135,13 +136,13 @@
   }
   $("themeToggle").onclick = () => {
     options.theme = options.theme === "light" ? "dark" : "light";
-    applyTheme();
     persist();
+    ClockMotion.appearance(options, applyTheme);
   };
   function localize() {
     document.documentElement.lang = options.lang === "en" ? "en" : "zh-CN";
     applyTheme();
-    document.body.dataset.motion = options.motion;
+    ClockMotion.configure(options);
     document.body.dataset.skin = options.skin;
     $("finish").dataset.label =
       options.skin === "classic" ? "停止|Stop" : "结束|End";
@@ -264,13 +265,14 @@
       !confirmBox.open
     ) {
       hideId = setTimeout(() => {
-        if (!navigating) document.body.classList.add("quiet");
+        if (!navigating && !document.body.classList.contains("choosing"))
+          document.body.classList.add("quiet");
       }, 3200);
     }
   }
   for (const event of ["pointermove", "pointerdown", "focusin", "keydown"])
     document.addEventListener(event, reveal, true);
-  function refresh() {
+  function refresh(action = "", delta = 0) {
     const item = current(),
       done = timer.phase === "finished",
       running = timer.phase === "running";
@@ -296,6 +298,14 @@
           ? "编辑议程|Edit agenda"
           : "设置计时|Set timer",
     );
+    if (
+      timer.phase === "ready" &&
+      !timer.isAgenda &&
+      options.skin !== "classic"
+    )
+      $("timer").title = t(
+        "上下拖动或滚轮调整，点击精确输入|Drag or scroll to adjust, click to edit",
+      );
     $("topic").setAttribute(
       "aria-label",
       label(item) + " · " + $("topic").title,
@@ -317,22 +327,22 @@
     else $("classicRows").replaceChildren();
     $("extra").hidden = !timer.isAgenda && !active() && !timer.canUndo;
     $("less").hidden = $("more").hidden = done;
-    $("less").disabled = timer.view().budget <= 60;
-    $("more").disabled = timer.view().budget + 60 > 59999;
+    for (const id of ["more", "less"])
+      $(id).title = t("长按选择调整时长|Hold to choose an interval");
+    document.body.dataset.phase = timer.phase;
+    document.body.dataset.editable = String(
+      !timer.isAgenda && timer.phase === "ready" && options.skin !== "classic",
+    );
     document.querySelector(".dock").classList.toggle("live", active());
     $("summary").hidden = !timer.isAgenda;
     $("summary").title = t("会议时间概览|Meeting timing");
     $("lock").disabled = done;
     $("agenda").disabled = !timer.isAgenda && active();
-    update();
+    update(action, delta);
     keepAwake();
     reveal();
   }
-  function digits(id, value) {
-    if ($(id).textContent !== value)
-      $(id).innerHTML = Array.from(value, (n) => `<b>${n}</b>`).join("");
-  }
-  function update() {
+  function update(action = "", delta = 0) {
     const view = timer.view(),
       r = view.remaining,
       done = timer.phase === "finished";
@@ -360,7 +370,7 @@
     } else if (level === "over" && r !== lastSecond && r < 0 && r % 60 === 0) {
       beep(level);
       if (
-        options.motion === "soft" &&
+        document.body.dataset.motion === "soft" &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches
       )
         $("timer").animate([{ opacity: 1 }, { opacity: 0.7 }, { opacity: 1 }], {
@@ -385,8 +395,8 @@
               : "剩余时间|Remaining";
     text("status", t(status));
     const [m, s] = duration(r).split(":");
-    digits("min", m);
-    digits("sec", s);
+    ClockMotion.digits("min", m, overtime, action);
+    ClockMotion.digits("sec", s, overtime, action);
     text("sign", overtime ? "+" : "");
     const scale = 4.6 / (4.6 + m.length - 2 + (overtime ? 0.8 : 0));
     $("timer").style.setProperty("--scale", scale);
@@ -412,6 +422,18 @@
       );
     }
     if (panel.open && $("stats")) renderStats(view);
+    ClockMotion.update({
+      remaining: r,
+      budget: view.budget,
+      phase: timer.phase,
+      skin: options.skin,
+      effects: document.body.dataset.effects,
+      level,
+      action,
+      delta,
+      success:
+        action === "finish" && timer.records.at(-1)?.overtimeSeconds === 0,
+    });
   }
   function change(action, ...args) {
     if (timer[action](...args) === false) {
@@ -421,7 +443,9 @@
     if (timer.isAgenda && ["editAgenda", "setAgenda"].includes(action))
       template = timer.items.map((i) => ({ ...i }));
     persist();
-    refresh();
+    if (["finish", "skip", "back", "undo"].includes(action))
+      ClockMotion.outgoing();
+    refresh(action, action === "adjust" ? args[0] : 0);
     return true;
   }
   function start() {
@@ -470,8 +494,31 @@
   function adjust(n) {
     if (timer.view().budget + n > 59999 || timer.view().budget + n < 1)
       return toast(t("时长范围为 00:01 至 999:59|Use 00:01 to 999:59"));
-    change("adjust", n);
+    if (change("adjust", n) && options.skin !== "classic")
+      ClockMotion.cue((n > 0 ? "+" : "−") + duration(n), true);
   }
+  initGestures({
+    getState: () => ({
+      skin: options.skin,
+      phase: timer.phase,
+      isAgenda: timer.isAgenda,
+      budget: timer.view().budget,
+      locked: locked || panel.open || confirmBox.open,
+      lang: options.lang,
+      effects: document.body.dataset.effects,
+    }),
+    adjust,
+    setDuration(seconds) {
+      if (timer.phase !== "ready" || timer.isAgenda || locked) return;
+      timer.setQuick({
+        ...current(),
+        minutes: Math.floor(seconds / 60),
+        seconds: seconds % 60,
+      });
+      persist();
+      refresh("scrub");
+    },
+  });
   $("start").onclick = start;
   $("finish").onclick = finish;
   $("less").onclick = () => adjust(-60);
@@ -931,6 +978,21 @@
       `<div class="stats" id="stats">${["计划总时长|Planned total", "已用时间|Elapsed", timer.phase === "finished" ? "结束时间|Ended" : "预计结束|Projected end", "预计偏差|Schedule drift"].map((title, i) => `<div><small>${t(title)}</small><b id="stat${i}"></b></div>`).join("")}</div><p>${t("按首项开始时间计算，含暂停和换场。时长以分、秒显示。|Includes pauses and transitions since the first start. Durations in min:sec.")}</p><div id="adjust" class="wrap"></div><p class="wrap" id="jump"></p>`,
     );
     renderStats(timer.view());
+    if (active()) {
+      const reminders = document.createElement("div");
+      reminders.className = "wrap";
+      reminders.id = "reminders";
+      content.append(reminders);
+      for (const label of [
+        "请注意时间|Watch the time",
+        "请进入总结|Please summarize",
+        "请准备结束|Please wrap up",
+      ])
+        button(reminders, label, () => {
+          close();
+          ClockMotion.cue(t(label));
+        });
+    }
     if (timer.phase !== "finished")
       for (const n of [-5, -1, 1, 5])
         button(
@@ -1009,6 +1071,11 @@
           custom: "自定义|Custom",
         }) +
         `<div class="row" id="custom"><div>${field("warn", "黄色提醒（秒）|Yellow (s)", options.warn, "number", 59999)}</div><div>${field("urgent", "橙色提醒（秒）|Orange (s)", options.urgent, "number", 59999)}</div></div>` +
+        choices("effects", "整体动效|Visual effects", {
+          full: "完整|Full",
+          soft: "克制|Subtle",
+          off: "关闭|Off",
+        }) +
         choices("motion", "提醒动效|Animation", {
           soft: "柔和呼吸|Gentle pulse",
           strong: "持续闪烁|Continuous flash",
@@ -1032,8 +1099,11 @@
         ),
       );
       $("preview").parentElement.hidden = classic;
+      $("effects").hidden = classic;
+      $("motion").hidden = !classic && selected("effects") === "off";
     }
     content.querySelector(".skins").onchange = describeSkin;
+    $("effects").onchange = describeSkin;
     describeSkin();
     $("preview").checked = options.next;
     $("preset").onchange = () =>
@@ -1053,6 +1123,8 @@
         );
         return false;
       }
+      const oldSkin = options.skin,
+        oldTheme = options.theme;
       options = {
         preset,
         warn,
@@ -1061,13 +1133,22 @@
         theme: selected("theme"),
         skin: selected("skin"),
         motion: selected("motion"),
+        effects: selected("effects"),
         sound: $("sound").checked,
         next: $("preview").checked,
       };
       enableAudio();
-      localize();
       persist();
-      refresh();
+      const commit = () => {
+        localize();
+        refresh();
+      };
+      if (oldSkin !== options.skin || oldTheme !== options.theme) {
+        close();
+        ClockMotion.appearance(options, commit);
+        return false;
+      }
+      commit();
     });
   }
   $("settings").onclick = settings;
@@ -1078,6 +1159,7 @@
         ["Space", "开始 / 暂停 / 继续|Start / Pause / Resume"],
         ["Enter", "结束计时 / 确认|End / Confirm"],
         ["+ / −", "增减一分钟|Adjust one minute"],
+        ["R", "请注意时间|Watch the time"],
         ["F", "切换全屏|Fullscreen"],
         ["L", "锁定 / 解锁|Lock / Unlock"],
         ["A", "会议议程|Agenda"],
@@ -1163,6 +1245,9 @@
       "+": () => adjust(60),
       "=": () => adjust(60),
       "-": () => adjust(-60),
+      r: () => {
+        if (active()) ClockMotion.cue(t("请注意时间|Watch the time"));
+      },
       f: fullscreen,
       a: agenda,
       "?": shortcuts,
@@ -1179,6 +1264,10 @@
   });
   window.addEventListener("pageshow", () => {
     keepAwake();
+    update();
+  });
+  ClockMotion.reduced.addEventListener("change", () => {
+    ClockMotion.configure(options);
     update();
   });
   localize();

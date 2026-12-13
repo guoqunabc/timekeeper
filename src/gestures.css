@@ -1,0 +1,83 @@
+body:not([data-skin="classic"]) :is(#min, #sec, #less, #more),
+.duration-picker {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#timer .duration-drag {
+  color: var(--accent);
+  cursor: ns-resize;
+}
+.duration-picker:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #02081366;
+}
+.duration-picker > div {
+  position: absolute;
+  width: min(278px, 100vw - 16px, 100dvh - 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 42px #0004;
+}
+.duration-picker button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 29%;
+  min-width: 54px;
+  height: 23%;
+  padding: 0;
+  border-radius: 50px;
+  border-color: var(--line);
+  font-weight: 600;
+  font-size: clamp(14px, 4vw, 17px);
+  transition: none;
+}
+.duration-picker button:last-child {
+  color: var(--dim);
+  background: transparent;
+  border-color: transparent;
+  font-size: 14px;
+}
+.duration-picker button:is(.pointed, :active):not(:disabled) {
+  background: var(--accent);
+  color: var(--bg);
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-effects="full"] .duration-picker > div {
+    animation: duration-appear 140ms ease-out;
+  }
+  body:is([data-effects="full"], [data-effects="soft"])
+    .duration-picker
+    button {
+    transition:
+      background 90ms,
+      color 90ms;
+  }
+}
+@keyframes duration-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body[data-editable="true"] #timer :is(#min, #sec) {
+  pointer-events: auto;
+  cursor: ns-resize;
+}
+body[data-editable="true"] #timer :is(#min, #sec):hover {
+  color: var(--tone);
+}
+body[data-editable="true"] #timer :is(#min, #sec) b {
+  pointer-events: none;
+}
